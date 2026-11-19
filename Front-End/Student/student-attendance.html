@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance | Edu Cortex</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/student-attendance.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+         <div class="logo-area">
+                <img src="../images/EduCortexLogo.png" alt="Edu Cortex Logo">
+                <h2>Edu <span>Cortex</span></h2>
+            </div>
+
+            <div class="sidebar-title">STUDENT MENU</div>
+
+            <div class="sidebar-divider"></div>
+
+            <nav class="sidebar-menu">
+                <a href="student-dashboard.html" class="menu-link ">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="class-schedule.html" class="menu-link">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Class Schedule</span>
+                </a>
+
+                <a href="student-attendance.html" class="menu-link active">
+                    <i class="fas fa-user-check"></i>
+                    <span>Attendance</span>
+                </a>
+
+                <a href="students-assignment.html" class="menu-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+
+                <a href="student-study-material.html" class="menu-link">
+                    <i class="fas fa-book-open"></i>
+                    <span>Study Materials</span>
+                </a>
+
+                <a href="student-payments.html" class="menu-link">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <a href="student-profile.html" class="menu-link">
+                    <i class="fas fa-user-circle"></i>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="../index.html" class="menu-link">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Home</span>
+                </a>
+
+                <a href="login.html" class="menu-link logout-link" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+
+    </aside>
+
+    <!-- MOBILE OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h3>Student Dashboard</h3>
+                    <p>Welcome to your learning space</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                
+
+                <div class="user-info">
+
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h4 id="topStudentName">Student</h4>
+                        <span>Student Account</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+
+            <div>
+                <h1>Attendance Overview</h1>
+                <p>View the dates you attended and missed your ICT classes.</p>
+            </div>
+
+            <div class="heading-icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-cards">
+
+            <div class="summary-card">
+                <div class="summary-icon total-icon">
+                    <i class="fas fa-calendar-days"></i>
+                </div>
+
+                <div>
+                    <p>Total Classes</p>
+                    <h2 id="totalClasses">0</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon present-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+
+                <div>
+                    <p>Present</p>
+                    <h2 id="presentCount">0</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon absent-icon">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+
+                <div>
+                    <p>Absent</p>
+                    <h2 id="absentCount">0</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon percentage-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+
+                <div>
+                    <p>Attendance Rate</p>
+                    <h2 id="attendanceRate">0%</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CALENDAR -->
+        <section class="attendance-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Attendance Calendar</h2>
+                    <p>Select a coloured date to view its details.</p>
+                </div>
+            </div>
+
+            <div class="calendar-header">
+
+                <button id="prevMonth" class="month-btn" aria-label="Previous month">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <h3 id="monthYear"></h3>
+
+                <button id="nextMonth" class="month-btn" aria-label="Next month">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+            <div class="calendar-container">
+
+                <div class="calendar-weekdays">
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                    <div>Sun</div>
+                </div>
+
+                <div class="calendar-days" id="calendarDays"></div>
+
+            </div>
+
+            <!-- LEGEND -->
+            <div class="calendar-legend">
+
+                <div class="legend-item">
+                    <span class="legend-color present-color"></span>
+                    <span>Present</span>
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-color absent-color"></span>
+                    <span>Absent</span>
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-color no-record-color"></span>
+                    <span>No Record</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMATION NOTE -->
+        <section class="attendance-note">
+
+            <div class="note-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+
+            <div>
+                <h3>Attendance Information</h3>
+
+                <p>
+                    Green dates indicate classes you attended.
+                    Red dates indicate classes you were absent from.
+                    Dates without colours have no recorded attendance.
+                </p>
+            </div>
+
+        </section>
+
+        <footer class="main-footer">
+            <p>© 2026 Edu Cortex. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- ATTENDANCE DETAILS MODAL -->
+<div class="modal-overlay" id="attendanceModal">
+
+    <div class="attendance-modal">
+
+        <button class="modal-close" id="closeModal" aria-label="Close">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <div class="modal-icon" id="modalIcon">
+            <i class="fas fa-calendar-check"></i>
+        </div>
+
+        <h2 id="modalTitle">Attendance Details</h2>
+
+        <p class="modal-date" id="modalDate"></p>
+
+        <div class="modal-details">
+
+            <div class="detail-row">
+                <span><i class="fas fa-book"></i> Class</span>
+                <strong>ICT Class</strong>
+            </div>
+
+            <div class="detail-row">
+                <span><i class="fas fa-clock"></i> Time</span>
+                <strong id="modalTime"></strong>
+            </div>
+
+            <div class="detail-row">
+                <span><i class="fas fa-map-marker-alt"></i> Location</span>
+                <strong>Main Classroom</strong>
+            </div>
+
+            <div class="detail-row">
+                <span><i class="fas fa-clipboard-check"></i> Status</span>
+                <strong id="modalStatus"></strong>
+            </div>
+
+        </div>
+
+        <button class="modal-ok-btn" id="modalOk">Close</button>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script src="js/student-attendance.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Materials | Edu Cortex Admin</title>
+
+    <link rel="stylesheet" href="css/admin-study-materials.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+   <!-- MOBILE SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <img src="../images/EduCortexLogo.png" alt="Edu Cortex Logo">
+            <div>
+                <h2>Edu Cortex</h2>
+                <span>Admin Panel</span>
+            </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="admin-dashboard.html" class="menu-link ">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="admin-class-shedule.html" class="menu-link">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Class Schedule</span>
+            </a>
+
+            <a href="admin-attendance.html" class="menu-link">
+                <i class="fas fa-user-check"></i>
+                <span>Attendance</span>
+            </a>
+
+            <a href="admin-assignment.html" class="menu-link">
+                <i class="fas fa-file-alt"></i>
+                <span>Assignments</span>
+            </a>
+
+            <a href="admin-study-materials.html" class="menu-link active">
+                <i class="fas fa-book-open"></i>
+                <span>Study Materials</span>
+            </a>
+
+            <a href="admin-payment-handle.html" class="menu-link">
+                <i class="fas fa-credit-card"></i>
+                <span>Payments</span>
+            </a>
+
+            
+            <a href="admin-notices.html" class="menu-link">
+                <i class="fas fa-bullhorn"></i>
+                <span>Add Special Notes</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-divider"></div>
+
+            <a href="../index.html" class="menu-link">
+                <i class="fas fa-home"></i>
+                <span>Back to Home</span>
+            </a>
+
+            <button type="button" class="menu-link logout-link" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h3>Study Materials</h3>
+                    <p>Upload and manage lecture materials</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="user-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+
+                <div class="user-info">
+                    <h4 id="adminName">Administrator</h4>
+                    <span>Admin</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+                <div>
+                    <h2>Study Materials Management</h2>
+                    <p>Upload PDF notes and video lessons for students.</p>
+                </div>
+
+                <button class="primary-btn" id="addMaterialBtn">
+                    <i class="fas fa-plus"></i>
+                    Add New Material
+                </button>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon total-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div>
+                        <p>Total Materials</p>
+                        <h3 id="totalMaterials">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon pdf-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div>
+                        <p>PDF Materials</p>
+                        <h3 id="totalPDFs">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon video-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div>
+                        <p>Video Lessons</p>
+                        <h3 id="totalVideos">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon grade-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <p>Grades Covered</p>
+                        <h3 id="totalGrades">0</h3>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- UPLOAD FORM -->
+            <section class="content-card" id="uploadSection">
+
+                <div class="section-header">
+                    <div>
+                        <h3>
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span id="formHeading">Upload Study Material</span>
+                        </h3>
+                        <p>Add a new lecture note or video lesson.</p>
+                    </div>
+                </div>
+
+                <form id="materialForm" enctype="multipart/form-data">
+
+                    <input type="hidden" id="materialId">
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="materialTitle">Main Title <span>*</span></label>
+                            <input
+                                type="text"
+                                id="materialTitle"
+                                placeholder="Enter material title"
+                                maxlength="150"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="materialDescription">Description <span>*</span></label>
+                            <textarea
+                                id="materialDescription"
+                                rows="4"
+                                maxlength="2000"
+                                placeholder="Write a short description about this lecture material..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="materialGrade">Select Grade <span>*</span></label>
+                            <select id="materialGrade" required>
+                                <option value="">Select Grade</option>
+                                <option value="Grade 6">Grade 6</option>
+                                <option value="Grade 7">Grade 7</option>
+                                <option value="Grade 8">Grade 8</option>
+                                <option value="Grade 9">Grade 9</option>
+                                <option value="Grade 10">Grade 10</option>
+                                <option value="Grade 11">Grade 11</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="materialSubject">Subject <span>*</span></label>
+                            <input
+                                type="text"
+                                id="materialSubject"
+                                placeholder="Example: ICT"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="materialFile">
+                                Upload PDF / Video
+                                <span id="fileRequired">*</span>
+                            </label>
+
+                            <div class="upload-area" id="uploadArea">
+
+                                <input
+                                    type="file"
+                                    id="materialFile"
+                                    accept=".pdf,.mp4,.webm,.mov,application/pdf,video/mp4,video/webm,video/quicktime"
+                                >
+
+                                <div class="upload-content" id="uploadContent">
+                                    <div class="upload-icon">
+                                        <i class="fas fa-cloud-arrow-up"></i>
+                                    </div>
+
+                                    <h4>Choose a file to upload</h4>
+                                    <p>PDF, MP4, WebM or MOV</p>
+                                    <small>Maximum file size: 100MB</small>
+
+                                    <span class="browse-btn">Browse Files</span>
+                                </div>
+
+                                <div class="selected-file" id="selectedFile" hidden>
+                                    <i class="fas fa-file"></i>
+                                    <div>
+                                        <strong id="selectedFileName"></strong>
+                                        <small id="selectedFileSize"></small>
+                                    </div>
+                                    <button type="button" id="removeFileBtn" title="Remove file">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+
+                            <small class="form-hint">
+                                When editing, you can keep the existing file or select a new file to replace it.
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelFormBtn">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="primary-btn" id="saveMaterialBtn">
+                            <i class="fas fa-upload"></i>
+                            <span id="saveButtonText">Upload Material</span>
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- MATERIALS LIST -->
+            <section class="content-card materials-card">
+
+                <div class="section-header materials-heading">
+                    <div>
+                        <h3>
+                            <i class="fas fa-folder-open"></i>
+                            Uploaded Study Materials
+                        </h3>
+                        <p>View and manage all uploaded lecture materials.</p>
+                    </div>
+
+                    <button class="refresh-btn" id="refreshBtn" title="Refresh materials">
+                        <i class="fas fa-rotate"></i>
+                    </button>
+                </div>
+
+
+                <!-- FILTERS -->
+                <div class="filter-row">
+
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search by title or subject..."
+                        >
+                    </div>
+
+                    <select id="gradeFilter">
+                        <option value="">All Grades</option>
+                        <option value="Grade 6">Grade 6</option>
+                        <option value="Grade 7">Grade 7</option>
+                        <option value="Grade 8">Grade 8</option>
+                        <option value="Grade 9">Grade 9</option>
+                        <option value="Grade 10">Grade 10</option>
+                        <option value="Grade 11">Grade 11</option>
+                    </select>
+
+                    <select id="typeFilter">
+                        <option value="">All Types</option>
+                        <option value="PDF">PDF</option>
+                        <option value="Video">Video</option>
+                    </select>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-container">
+
+                    <table class="materials-table">
+
+                        <thead>
+                            <tr>
+                                <th>Material</th>
+                                <th>Subject</th>
+                                <th>Grade</th>
+                                <th>Type</th>
+                                <th>Uploaded Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="materialsTableBody">
+                            <tr>
+                                <td colspan="6" class="loading-cell">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    Loading study materials...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span id="materialsCount">Showing 0 materials</span>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- PREVIEW MODAL -->
+<div class="modal-overlay" id="previewModal">
+
+    <div class="preview-modal">
+
+        <div class="modal-header">
+            <div>
+                <h3 id="previewTitle">Material Preview</h3>
+                <p id="previewDescription"></p>
+            </div>
+
+            <button class="modal-close" id="closePreviewBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="preview-details" id="previewDetails"></div>
+
+        <div class="preview-content" id="previewContent">
+            <div class="preview-loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                Loading preview...
+            </div>
+        </div>
+
+        <div class="preview-footer">
+            <button class="cancel-btn" id="closePreviewFooterBtn">
+                Close
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="js/admin-study-materials.js"></script>
+
+</body>
+</html>

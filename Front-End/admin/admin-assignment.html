@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assignment Management | Edu Cortex</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+   
+
+    <!-- Assignment CSS -->
+    <link rel="stylesheet" href="css/admin-assignment.css">
+</head>
+
+<body>
+
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <img src="../images/EduCortexLogo.png" alt="Edu Cortex Logo">
+            <div>
+                <h2>Edu Cortex</h2>
+                <span>Admin Panel</span>
+            </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="admin-dashboard.html" class="menu-link ">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="admin-class-shedule.html" class="menu-link">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Class Schedule</span>
+            </a>
+
+            <a href="admin-attendance.html" class="menu-link">
+                <i class="fas fa-user-check"></i>
+                <span>Attendance</span>
+            </a>
+
+            <a href="admin-assignment.html" class="menu-link active">
+                <i class="fas fa-file-alt"></i>
+                <span>Assignments</span>
+            </a>
+
+            <a href="admin-study-materials.html" class="menu-link">
+                <i class="fas fa-book-open"></i>
+                <span>Study Materials</span>
+            </a>
+
+            <a href="admin-payment-handle.html" class="menu-link">
+                <i class="fas fa-credit-card"></i>
+                <span>Payments</span>
+            </a>
+
+            
+            <a href="admin-notices.html" class="menu-link">
+                <i class="fas fa-bullhorn"></i>
+                <span>Add Special Notes</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-divider"></div>
+
+            <a href="../index.html" class="menu-link">
+                <i class="fas fa-home"></i>
+                <span>Back to Home</span>
+            </a>
+
+            <button type="button" class="menu-link logout-link" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="dashboard-container"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button" class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h3>Admin Dashboard</h3>
+                    <p>Manage student assignments</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="user-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+
+                <div class="user-info">
+                    <h4 id="adminName">Administrator</h4>
+                    <span>Admin</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+
+            <div>
+                <h1>Assignment Management</h1>
+                <p>Create assignments, manage submissions and evaluate student work.</p>
+            </div>
+
+            <div class="heading-icon">
+                <i class="fas fa-tasks"></i>
+            </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <div class="stat-icon orange-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div>
+                    <p>Total Assignments</p>
+                    <h2 id="totalAssignments">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div>
+                    <p>Total Submissions</p>
+                    <h2 id="totalSubmissions">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div>
+                    <p>Marked Submissions</p>
+                    <h2 id="markedSubmissions">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <p>Pending Submissions</p>
+                    <h2 id="pendingSubmissions">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CREATE ASSIGNMENT SECTION -->
+        <section class="attendance-section assignment-create-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Create New Assignment</h2>
+                    <p>Add an assignment for a selected student grade.</p>
+                </div>
+
+                <div class="section-header-icon">
+                    <i class="fas fa-plus-circle"></i>
+                </div>
+
+            </div>
+
+            <form id="assignmentForm">
+
+                <div class="assignment-form-grid">
+
+                    <!-- TITLE -->
+                    <div class="filter-group">
+                        <label for="assignmentTitle">
+                            Assignment Title *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="assignmentTitle"
+                            placeholder="Enter assignment title"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <!-- GRADE -->
+                    <div class="filter-group">
+                        <label for="assignmentGrade">
+                            Select Grade *
+                        </label>
+
+                        <select id="assignmentGrade" required>
+                            <option value="">Choose Grade</option>
+                            <option value="Grade 6">Grade 6</option>
+                            <option value="Grade 7">Grade 7</option>
+                            <option value="Grade 8">Grade 8</option>
+                            <option value="Grade 9">Grade 9</option>
+                            <option value="Grade 10">Grade 10</option>
+                            <option value="Grade 11">Grade 11</option>
+                        </select>
+                    </div>
+
+                    <!-- ASSIGNMENT DATE -->
+                    <div class="filter-group">
+                        <label for="assignmentDate">
+                            Assignment Date *
+                        </label>
+
+                        <input
+                            type="date"
+                            id="assignmentDate"
+                            required
+                        >
+                    </div>
+
+                    <!-- DEADLINE -->
+                    <div class="filter-group">
+                        <label for="submissionDeadline">
+                            Submission Deadline *
+                        </label>
+
+                        <input
+                            type="date"
+                            id="submissionDeadline"
+                            required
+                        >
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <div class="filter-group assignment-description-group">
+                        <label for="assignmentDescription">
+                            Assignment Description / Submission Instructions *
+                        </label>
+
+                        <textarea
+                            id="assignmentDescription"
+                            rows="5"
+                            maxlength="5000"
+                            placeholder="Explain the assignment task and submission requirements..."
+                            required
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="assignment-form-note">
+                    <i class="fas fa-info-circle"></i>
+                    <p>
+                        Students will see this assignment according to their registered grade.
+                        They can submit their work as PDF or ZIP files.
+                    </p>
+                </div>
+
+                <div class="assignment-submit-area">
+
+                    <button type="reset" class="reset-btn">
+                        <i class="fas fa-undo"></i>
+                        Clear Form
+                    </button>
+
+                    <button type="submit" class="save-attendance-btn" id="createAssignmentBtn">
+                        <i class="fas fa-plus"></i>
+                        Create Assignment
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- ASSIGNMENT LIST -->
+        <section class="history-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Manage Assignments</h2>
+                    <p>View and manage assignments created for each grade.</p>
+                </div>
+
+                <div class="history-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+
+            </div>
+
+            <!-- FILTERS -->
+            <div class="filter-area">
+
+                <div class="filter-group">
+                    <label for="assignmentGradeFilter">
+                        Filter by Grade
+                    </label>
+
+                    <select id="assignmentGradeFilter">
+                        <option value="all">All Grades</option>
+                        <option value="Grade 6">Grade 6</option>
+                        <option value="Grade 7">Grade 7</option>
+                        <option value="Grade 8">Grade 8</option>
+                        <option value="Grade 9">Grade 9</option>
+                        <option value="Grade 10">Grade 10</option>
+                        <option value="Grade 11">Grade 11</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="assignmentSearch">
+                        Search Assignment
+                    </label>
+
+                    <input
+                        type="search"
+                        id="assignmentSearch"
+                        placeholder="Search by assignment title..."
+                    >
+                </div>
+
+                <button type="button" class="load-btn" id="filterAssignmentsBtn">
+                    <i class="fas fa-search"></i>
+                    Search
+                </button>
+
+            </div>
+
+            <!-- ASSIGNMENT TABLE -->
+            <div class="table-responsive">
+
+                <table class="attendance-table assignment-table">
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Assignment Title</th>
+                            <th>Grade</th>
+                            <th>Assignment Date</th>
+                            <th>Deadline</th>
+                            <th>Submissions</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="assignmentsTableBody">
+
+                        <tr>
+                            <td colspan="7" class="empty-table">
+                                <i class="fas fa-folder-open"></i>
+                                <p>No assignments available yet.</p>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- STUDENT SUBMISSIONS -->
+        <section class="history-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Student Submissions</h2>
+                    <p>View submitted files and manage student marks grade by grade.</p>
+                </div>
+
+                <div class="history-icon">
+                    <i class="fas fa-file-upload"></i>
+                </div>
+
+            </div>
+
+            <!-- GRADE AND ASSIGNMENT FILTER -->
+            <div class="filter-area">
+
+                <div class="filter-group">
+                    <label for="submissionGradeFilter">
+                        Select Grade
+                    </label>
+
+                    <select id="submissionGradeFilter">
+                        <option value="">Choose Grade</option>
+                        <option value="Grade 6">Grade 6</option>
+                        <option value="Grade 7">Grade 7</option>
+                        <option value="Grade 8">Grade 8</option>
+                        <option value="Grade 9">Grade 9</option>
+                        <option value="Grade 10">Grade 10</option>
+                        <option value="Grade 11">Grade 11</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="submissionAssignmentFilter">
+                        Select Assignment
+                    </label>
+
+                    <select id="submissionAssignmentFilter" disabled>
+                        <option value="">Select Grade First</option>
+                    </select>
+                </div>
+
+                <button
+                    type="button"
+                    class="load-btn"
+                    id="loadSubmissionsBtn"
+                >
+                    <i class="fas fa-search"></i>
+                    View Submissions
+                </button>
+
+            </div>
+
+            <!-- SUBMISSION TABLE -->
+            <div class="table-responsive">
+
+                <table class="attendance-table assignment-table">
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Submitted Date</th>
+                            <th>Uploaded File</th>
+                            <th>Marks</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="submissionsTableBody">
+
+                        <tr>
+                            <td colspan="8" class="empty-table">
+                                <i class="fas fa-file-alt"></i>
+                                <p>Select a grade and assignment to view submissions.</p>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMATION NOTE -->
+        <section class="attendance-note">
+
+            <div class="note-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+
+            <div>
+                <h3>Assignment Management Information</h3>
+                <p>
+                    Assignments are displayed only to students registered under the
+                    selected grade. Students can upload PDF or ZIP files.
+                    Admin can review submitted files, award marks and update marks.
+                    Students will see the latest saved marks in their dashboard.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <p>© 2026 Edu Cortex. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- EDIT ASSIGNMENT MODAL -->
+<div class="modal-overlay" id="editAssignmentModal">
+
+    <div class="history-modal assignment-modal">
+
+        <button type="button" class="modal-close" id="closeEditAssignmentModal">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <div class="modal-icon">
+            <i class="fas fa-edit"></i>
+        </div>
+
+        <h2>Edit Assignment</h2>
+
+        <form id="editAssignmentForm">
+
+            <input type="hidden" id="editAssignmentId">
+
+            <div class="filter-group">
+                <label for="editAssignmentTitle">Assignment Title</label>
+                <input type="text" id="editAssignmentTitle" required>
+            </div>
+
+            <div class="filter-group">
+                <label for="editAssignmentDescription">Description</label>
+                <textarea id="editAssignmentDescription" rows="4" required></textarea>
+            </div>
+
+            <div class="filter-group">
+                <label for="editAssignmentDate">Assignment Date</label>
+                <input type="date" id="editAssignmentDate" required>
+            </div>
+
+            <div class="filter-group">
+                <label for="editSubmissionDeadline">Submission Deadline</label>
+                <input type="date" id="editSubmissionDeadline" required>
+            </div>
+
+            <button type="submit" class="save-attendance-btn">
+                <i class="fas fa-save"></i>
+                Update Assignment
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- MARKS MODAL -->
+<div class="modal-overlay" id="marksModal">
+
+    <div class="history-modal assignment-modal">
+
+        <button type="button" class="modal-close" id="closeMarksModal">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <div class="modal-icon">
+            <i class="fas fa-award"></i>
+        </div>
+
+        <h2>Evaluate Student Assignment</h2>
+
+        <p class="modal-description" id="marksStudentName">
+            Student Name
+        </p>
+
+        <form id="marksForm">
+
+            <input type="hidden" id="marksSubmissionId">
+
+            <div class="filter-group">
+                <label for="assignmentMarks">
+                    Marks (Out of 100)
+                </label>
+
+                <input
+                    type="number"
+                    id="assignmentMarks"
+                    min="0"
+                    max="100"
+                    step="1"
+                    placeholder="Enter marks"
+                    required
+                >
+            </div>
+
+            <div class="filter-group">
+                <label for="adminFeedback">
+                    Feedback (Optional)
+                </label>
+
+                <textarea
+                    id="adminFeedback"
+                    rows="4"
+                    maxlength="2000"
+                    placeholder="Enter feedback for the student..."
+                ></textarea>
+            </div>
+
+            <button type="submit" class="save-attendance-btn" id="saveMarksBtn">
+                <i class="fas fa-save"></i>
+                Save Marks
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Assignment JavaScript -->
+<script src="js/admin-assignment.js"></script>
+
+</body>
+</html>

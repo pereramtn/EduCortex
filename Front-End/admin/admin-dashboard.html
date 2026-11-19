@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Edu Cortex</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+</head>
+
+<body>
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <img src="../images/EduCortexLogo.png" alt="Edu Cortex Logo">
+            <div>
+                <h2>Edu Cortex</h2>
+                <span>Admin Panel</span>
+            </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="admin-dashboard.html" class="menu-link active">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="admin-class-shedule.html" class="menu-link">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Class Schedule</span>
+            </a>
+
+            <a href="admin-attendance.html" class="menu-link">
+                <i class="fas fa-user-check"></i>
+                <span>Attendance</span>
+            </a>
+
+            <a href="admin-assignment.html" class="menu-link">
+                <i class="fas fa-file-alt"></i>
+                <span>Assignments</span>
+            </a>
+
+            <a href="admin-study-materials.html" class="menu-link">
+                <i class="fas fa-book-open"></i>
+                <span>Study Materials</span>
+            </a>
+
+            <a href="admin-payment-handle.html" class="menu-link">
+                <i class="fas fa-credit-card"></i>
+                <span>Payments</span>
+            </a>
+
+            
+            <a href="admin-notices.html" class="menu-link">
+                <i class="fas fa-bullhorn"></i>
+                <span>Add Special Notes</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-divider"></div>
+
+            <a href="../index.html" class="menu-link">
+                <i class="fas fa-home"></i>
+                <span>Back to Home</span>
+            </a>
+
+            <button type="button" class="menu-link logout-link" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle" type="button">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h3>Admin Dashboard</h3>
+                    <p>Welcome back! Here's what's happening today.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="admin-profile">
+                    <div class="admin-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+
+                    <div class="admin-info">
+                        <strong>Administrator</strong>
+                        <span>System Admin</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="dashboard-container">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <div>
+                    <span class="heading-label">EDU CORTEX MANAGEMENT</span>
+                    <h1>Dashboard Overview</h1>
+                    <p>Monitor your students, classes, payments and learning activities.</p>
+                </div>
+
+                <button class="refresh-btn" id="refreshDashboard" type="button">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+
+                    <div class="stat-details">
+                        <p>Total Students</p>
+                        <h2 id="totalStudents">--</h2>
+                        <span>Registered students</span>
+                    </div>
+
+                    <div class="stat-card-arrow">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-chalkboard"></i>
+                    </div>
+
+                    <div class="stat-details">
+                        <p>Total Classes</p>
+                        <h2 id="totalClasses">--</h2>
+                        <span>Scheduled classes</span>
+                    </div>
+
+                    <div class="stat-card-arrow">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+
+                    <div class="stat-details">
+                        <p>Monthly Income</p>
+                        <h2 id="monthlyIncome">Rs. --</h2>
+                        <span>Approved payments</span>
+                    </div>
+
+                    <div class="stat-card-arrow">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+
+                    <div class="stat-details">
+                        <p>Attendance Rate</p>
+                        <h2 id="attendanceRate">--%</h2>
+                        <span>Overall attendance</span>
+                    </div>
+
+                    <div class="stat-card-arrow">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- CHARTS SECTION -->
+            <div class="charts-grid">
+
+                <!-- PAYMENT CHART -->
+                <div class="dashboard-card payment-chart-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Payment Overview</h3>
+                            <p>Monthly approved payment income</p>
+                        </div>
+
+                        <span class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="paymentChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <!-- STUDENT CHART -->
+                <div class="dashboard-card student-chart-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Student Overview</h3>
+                            <p>Student registration statistics</p>
+                        </div>
+
+                        <span class="card-icon blue-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="studentChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT ACTIVITIES -->
+            <div class="activity-grid">
+
+                <!-- RECENT STUDENTS -->
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Recent Students</h3>
+                            <p>Recently registered students</p>
+                        </div>
+
+                        <a href="admin-students.html" class="view-all-link">
+                            View All <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Email</th>
+                                    <th>Grade</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentStudentsTable">
+                                <tr>
+                                    <td colspan="4" class="loading-cell">
+                                        Loading students...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT PAYMENTS -->
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Recent Payments</h3>
+                            <p>Latest payment activities</p>
+                        </div>
+
+                        <a href="admin-payment-handle.html" class="view-all-link">
+                            View All <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentPaymentsTable">
+                                <tr>
+                                    <td colspan="3" class="loading-cell">
+                                        Loading payments...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTTOM SECTION -->
+            <div class="bottom-grid">
+
+                <!-- UPCOMING CLASSES -->
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Upcoming Classes</h3>
+                            <p>Next scheduled learning sessions</p>
+                        </div>
+
+                        <span class="card-icon">
+                            <i class="fas fa-calendar-day"></i>
+                        </span>
+                    </div>
+
+                    <div class="upcoming-classes-list" id="upcomingClassesList">
+
+                        <div class="empty-state">
+                            <i class="fas fa-calendar-alt"></i>
+                            <p>Loading upcoming classes...</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ASSIGNMENT OVERVIEW -->
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Assignment Overview</h3>
+                            <p>Assignment submission activities</p>
+                        </div>
+
+                        <span class="card-icon blue-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </span>
+                    </div>
+
+                    <div class="assignment-overview">
+
+                        <div class="assignment-stat">
+                            <div class="assignment-stat-icon orange">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+
+                            <div>
+                                <span>Total Assignments</span>
+                                <h3 id="totalAssignments">--</h3>
+                            </div>
+                        </div>
+
+
+                        <div class="assignment-stat">
+                            <div class="assignment-stat-icon green">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+
+                            <div>
+                                <span>Total Submissions</span>
+                                <h3 id="totalSubmissions">--</h3>
+                            </div>
+                        </div>
+
+
+                        <div class="assignment-stat">
+                            <div class="assignment-stat-icon purple">
+                                <i class="fas fa-clock"></i>
+                            </div>
+
+                            <div>
+                                <span>Pending Reviews</span>
+                                <h3 id="pendingSubmissions">--</h3>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <a href="admin-assignment.html" class="assignment-link">
+                        Manage Assignments
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+            <div class="dashboard-card quick-actions-card">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p>Quickly access important admin functions</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions-grid">
+
+                    <a href="admin-assignment.html" class="quick-action">
+                        <div class="quick-action-icon orange">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <span>Create Assignment</span>
+                    </a>
+
+                    <a href="admin-study-materials.html" class="quick-action">
+                        <div class="quick-action-icon blue">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <span>Upload Materials</span>
+                    </a>
+
+                    <a href="admin-class-shedule.html" class="quick-action">
+                        <div class="quick-action-icon green">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <span>Manage Classes</span>
+                    </a>
+
+                    <a href="admin-payment-handle.html" class="quick-action">
+                        <div class="quick-action-icon purple">
+                            <i class="fas fa-money-check-alt"></i>
+                        </div>
+                        <span>Manage Payments</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>
+                    © 2026 <strong>Edu Cortex</strong>. All Rights Reserved.
+                </p>
+
+                <span>Empowering Education Through Technology.</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <!-- SWEETALERT2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- DASHBOARD JS -->
+    <script src="js/admin-dashboard.js"></script>
+
+</body>
+</html>

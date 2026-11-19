@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Management | Edu Cortex</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Attendance CSS -->
+    <link rel="stylesheet" href="css/admin-attendance.css">
+</head>
+
+<body>
+
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <img src="../images/EduCortexLogo.png" alt="Edu Cortex Logo">
+            <div>
+                <h2>Edu Cortex</h2>
+                <span>Admin Panel</span>
+            </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="admin-dashboard.html" class="menu-link ">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="admin-class-shedule.html" class="menu-link">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Class Schedule</span>
+            </a>
+
+            <a href="admin-attendance.html" class="menu-link active">
+                <i class="fas fa-user-check"></i>
+                <span>Attendance</span>
+            </a>
+
+            <a href="admin-assignment.html" class="menu-link">
+                <i class="fas fa-file-alt"></i>
+                <span>Assignments</span>
+            </a>
+
+            <a href="admin-study-materials.html" class="menu-link">
+                <i class="fas fa-book-open"></i>
+                <span>Study Materials</span>
+            </a>
+
+            <a href="admin-payment-handle.html" class="menu-link">
+                <i class="fas fa-credit-card"></i>
+                <span>Payments</span>
+            </a>
+
+            
+            <a href="admin-notices.html" class="menu-link">
+                <i class="fas fa-bullhorn"></i>
+                <span>Add Special Notes</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-divider"></div>
+
+            <a href="../index.html" class="menu-link">
+                <i class="fas fa-home"></i>
+                <span>Back to Home</span>
+            </a>
+
+            <button type="button" class="menu-link logout-link" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button" class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h3>Admin Dashboard</h3>
+                    <p>Manage student attendance</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="user-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+
+                <div class="user-info">
+                    <h4 id="adminName">Administrator</h4>
+                    <span>Admin</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+
+            <div>
+                <h1>Attendance Management</h1>
+                <p>Manage and monitor student attendance for ICT classes.</p>
+            </div>
+
+            <div class="heading-icon">
+                <i class="fas fa-user-check"></i>
+            </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <div class="stat-icon orange-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div>
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div>
+                    <p>Present Students</p>
+                    <h2 id="presentStudents">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red-icon">
+                    <i class="fas fa-user-times"></i>
+                </div>
+                <div>
+                    <p>Absent Students</p>
+                    <h2 id="absentStudents">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div>
+                    <p>Attendance Rate</p>
+                    <h2 id="attendanceRate">0%</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ATTENDANCE SECTION -->
+        <section class="attendance-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Mark Student Attendance</h2>
+                    <p>Select the class date and grade to manage attendance.</p>
+                </div>
+
+                <div class="section-header-icon">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="filter-area">
+
+                <div class="filter-group">
+                    <label for="attendanceDate">Select Class Date</label>
+                    <input type="date" id="attendanceDate">
+                </div>
+
+                <div class="filter-group">
+                    <label for="gradeSelect">Select Grade</label>
+                    <select id="gradeSelect">
+                        <option value="">Choose Grade</option>
+                        <option value="Grade 6">Grade 6</option>
+                        <option value="Grade 7">Grade 7</option>
+                        <option value="Grade 8">Grade 8</option>
+                        <option value="Grade 9">Grade 9</option>
+                        <option value="Grade 10">Grade 10</option>
+                        <option value="Grade 11">Grade 11</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="subjectSelect">Subject</label>
+                    <input type="text" id="subjectSelect" value="ICT" readonly>
+                </div>
+
+                <button type="button" class="load-btn" id="loadStudentsBtn">
+                    <i class="fas fa-search"></i>
+                    Load Students
+                </button>
+
+            </div>
+
+            <!-- CLASS INFO -->
+            <div class="selected-class-info" id="selectedClassInfo">
+
+                <div class="info-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+
+                <div>
+                    <h3>Class Information</h3>
+                    <p id="classInfoText">
+                        Select a class date and grade to view registered students.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- TOOLBAR -->
+            <div class="attendance-toolbar">
+
+                <div class="toolbar-left">
+                    <h3>Student Attendance List</h3>
+                    <span id="studentCountLabel">0 Students</span>
+                </div>
+
+                <div class="toolbar-actions">
+
+                    <button type="button" class="select-all-btn" id="markAllPresentBtn">
+                        <i class="fas fa-check-double"></i>
+                        All Present
+                    </button>
+
+                    <button type="button" class="reset-btn" id="resetAttendanceBtn">
+                        <i class="fas fa-undo"></i>
+                        Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-responsive">
+
+                <table class="attendance-table">
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Student Name</th>
+                            <th>Student Email</th>
+                            <th>Grade</th>
+                            <th>Attendance Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceTableBody">
+
+                        <tr>
+                            <td colspan="5" class="empty-table">
+                                <i class="fas fa-users"></i>
+                                <p>Please select a date and grade to load students.</p>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="attendance-summary">
+
+                <div class="summary-item">
+                    <span class="summary-dot present-dot"></span>
+                    <span>Present</span>
+                    <strong id="summaryPresent">0</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-dot absent-dot"></span>
+                    <span>Absent</span>
+                    <strong id="summaryAbsent">0</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-dot unmarked-dot"></span>
+                    <span>Not Marked</span>
+                    <strong id="summaryUnmarked">0</strong>
+                </div>
+
+            </div>
+
+            <!-- SAVE -->
+            <div class="save-attendance-area">
+
+                <p>
+                    <i class="fas fa-info-circle"></i>
+                    Please check all attendance records before saving.
+                </p>
+
+                <button type="button" class="save-attendance-btn" id="saveAttendanceBtn">
+                    <i class="fas fa-save"></i>
+                    Save Attendance
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ATTENDANCE HISTORY -->
+        <section class="history-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Attendance History</h2>
+                    <p>Previously recorded attendance sessions will appear here.</p>
+                </div>
+
+                <div class="history-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+
+            </div>
+
+            <div class="filter-area history-filters">
+
+                <div class="filter-group">
+                    <label for="historyGradeFilter">Filter by Grade</label>
+                    <select id="historyGradeFilter">
+                        <option value="all">All Grades</option>
+                        <option value="Grade 6">Grade 6</option>
+                        <option value="Grade 7">Grade 7</option>
+                        <option value="Grade 8">Grade 8</option>
+                        <option value="Grade 9">Grade 9</option>
+                        <option value="Grade 10">Grade 10</option>
+                        <option value="Grade 11">Grade 11</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="historyDateFilter">Filter by Date</label>
+                    <input type="date" id="historyDateFilter">
+                </div>
+
+                <button type="button" class="load-btn history-search-btn" id="filterHistoryBtn">
+                    <i class="fas fa-filter"></i>
+                    Apply Filter
+                </button>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="attendance-table history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Grade</th>
+                            <th>Subject</th>
+                            <th>Total Students</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Attendance Rate</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceHistoryBody">
+
+                        <tr>
+                            <td colspan="8" class="empty-table">
+                                <i class="fas fa-history"></i>
+                                <p>No attendance records available.</p>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMATION NOTE -->
+        <section class="attendance-note">
+
+            <div class="note-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+
+            <div>
+                <h3>Attendance Information</h3>
+                <p>
+                    Attendance is recorded according to the student's registered grade
+                    and scheduled ICT class date. Students will be able to view their
+                    own attendance records through their student dashboard.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <p>© 2026 Edu Cortex. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- ATTENDANCE DETAILS MODAL -->
+<div class="modal-overlay" id="historyModal">
+
+    <div class="history-modal">
+
+        <button type="button" class="modal-close" id="closeHistoryModal">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <div class="modal-icon">
+            <i class="fas fa-clipboard-list"></i>
+        </div>
+
+        <h2>Attendance Details</h2>
+
+        <p class="modal-description" id="historyModalDate"></p>
+
+        <div class="history-modal-content" id="historyModalContent"></div>
+
+        <button type="button" class="modal-ok-btn" id="historyModalOk">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Attendance JavaScript -->
+<script src="js/admin-attendance.js"></script>
+
+</body>
+</html>

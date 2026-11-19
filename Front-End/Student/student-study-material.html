@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture Materials | Edu Cortex</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/student-study-material.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+       <div class="logo-area">
+                <img src="../images/EduCortexLogo.png" alt="Edu Cortex Logo">
+                <h2>Edu <span>Cortex</span></h2>
+            </div>
+
+            <div class="sidebar-title">STUDENT MENU</div>
+
+            <div class="sidebar-divider"></div>
+
+            <nav class="sidebar-menu">
+                <a href="student-dashboard.html" class="menu-link ">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="class-schedule.html" class="menu-link">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Class Schedule</span>
+                </a>
+
+                <a href="student-attendance.html" class="menu-link">
+                    <i class="fas fa-user-check"></i>
+                    <span>Attendance</span>
+                </a>
+
+                <a href="students-assignment.html" class="menu-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+
+                <a href="student-study-material.html" class="menu-link active">
+                    <i class="fas fa-book-open"></i>
+                    <span>Study Materials</span>
+                </a>
+
+                <a href="student-payments.html" class="menu-link">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <a href="student-profile.html" class="menu-link">
+                    <i class="fas fa-user-circle"></i>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="../index.html" class="menu-link">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Home</span>
+                </a>
+
+                <a href="login.html" class="menu-link logout-link" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+
+    </aside>
+
+    <!-- MOBILE OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <h3>Study Materials</h3>
+
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="user-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <div>
+                    <h4 id="studentName">Student</h4>
+                    <p>Student Account</p>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+
+            <div>
+                <h1>Lecture Materials</h1>
+                <p>Access your lecture notes, PDFs and recorded videos.</p>
+            </div>
+
+            <div class="heading-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-cards">
+
+            <div class="summary-card">
+
+                <div class="summary-icon notes-icon">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+
+                <div>
+                    <h3 id="notesCount">0</h3>
+                    <p>Lecture Notes</p>
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <div class="summary-icon videos-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+
+                <div>
+                    <h3 id="videosCount">0</h3>
+                    <p>Lecture Videos</p>
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <div class="summary-icon subjects-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+
+                <div>
+                    <h3 id="subjectsCount">0</h3>
+                    <p>Subjects</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MATERIALS SECTION -->
+        <section class="materials-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Available Materials</h2>
+                    <p>Choose a material to view or download.</p>
+                </div>
+
+            </div>
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="filter-bar">
+
+                <div class="search-box">
+
+                    <i class="fas fa-search"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search lecture materials..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+                <select id="subjectFilter" aria-label="Filter by subject">
+                    <option value="all">All Subjects</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Database">Database</option>
+                    <option value="Software Engineering">Software Engineering</option>
+                </select>
+
+                <select id="typeFilter" aria-label="Filter by material type">
+                    <option value="all">All Materials</option>
+                    <option value="note">Lecture Notes</option>
+                    <option value="video">Videos</option>
+                </select>
+
+            </div>
+
+            <!-- MATERIAL CARDS -->
+            <div class="materials-grid" id="materialsGrid">
+                <!-- JavaScript generates material cards -->
+            </div>
+
+            <!-- NO RESULTS -->
+            <div class="no-results" id="noResults">
+
+                <i class="fas fa-folder-open"></i>
+
+                <h3>No Materials Found</h3>
+
+                <p>Try changing your search or filter options.</p>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="page-footer">
+            © 2026 Edu Cortex. All Rights Reserved.
+        </footer>
+
+    </main>
+
+    <!-- MATERIAL PREVIEW MODAL -->
+<div class="video-modal" id="videoModal">
+
+    <div class="video-modal-content">
+
+        <button class="modal-close" id="closeVideoModal">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <h3 id="videoTitle">Study Material</h3>
+
+        <!-- PDF PREVIEW -->
+        <iframe
+            id="pdfFrame"
+            title="PDF Preview"
+            style="display:none; width:100%; height:70vh; border:none;">
+        </iframe>
+
+        <!-- VIDEO PREVIEW -->
+        <video
+            id="videoPlayer"
+            controls
+            playsinline
+            style="display:none; width:100%; max-height:70vh; background:#000;">
+        </video>
+
+    </div>
+
+</div>
+
+    <!-- SWEETALERT -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/student-study-material.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notice Management | Edu Cortex</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/admin-notices.css">
+</head>
+
+<body>
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <img src="../images/EduCortexLogo.png" alt="Edu Cortex Logo">
+            <div>
+                <h2>Edu Cortex</h2>
+                <span>Admin Panel</span>
+            </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="admin-dashboard.html" class="menu-link ">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="admin-class-shedule.html" class="menu-link">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Class Schedule</span>
+            </a>
+
+            <a href="admin-attendance.html" class="menu-link">
+                <i class="fas fa-user-check"></i>
+                <span>Attendance</span>
+            </a>
+
+            <a href="admin-assignment.html" class="menu-link">
+                <i class="fas fa-file-alt"></i>
+                <span>Assignments</span>
+            </a>
+
+            <a href="admin-study-materials.html" class="menu-link">
+                <i class="fas fa-book-open"></i>
+                <span>Study Materials</span>
+            </a>
+
+            <a href="admin-payment-handle.html" class="menu-link">
+                <i class="fas fa-credit-card"></i>
+                <span>Payments</span>
+            </a>
+
+
+            <a href="admin-notices.html" class="menu-link active">
+                <i class="fas fa-bullhorn"></i>
+                <span>Add Special Notes</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-divider"></div>
+
+            <a href="../index.html" class="menu-link">
+                <i class="fas fa-home"></i>
+                <span>Back to Home</span>
+            </a>
+
+            <button type="button" class="menu-link logout-link" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div>
+                <h2>Notice Management</h2>
+                <p>Publish important announcements for students</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <span>Admin Account</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Manage Notices</h1>
+                    <p>Create and manage announcements for students.</p>
+                </div>
+
+                <div class="heading-actions">
+
+                    <div class="heading-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+
+                    <button type="button" class="refresh-btn" id="refreshNoticesBtn">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Notices</span>
+                        <h3 id="totalNotices">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+
+                    <div>
+                        <span>Active Notices</span>
+                        <h3 id="activeNotices">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon gray">
+                        <i class="fas fa-pause-circle"></i>
+                    </div>
+
+                    <div>
+                        <span>Inactive Notices</span>
+                        <h3 id="inactiveNotices">0</h3>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- CREATE NOTICE FORM -->
+            <div class="content-card">
+
+                <div class="section-heading">
+                    <div class="section-icon">
+                        <i class="fas fa-pen-to-square"></i>
+                    </div>
+
+                    <div>
+                        <h3 id="formHeading">Create New Notice</h3>
+                        <p>Enter the announcement details below.</p>
+                    </div>
+                </div>
+
+                <form id="noticeForm">
+
+                    <input type="hidden" id="noticeId">
+
+                    <div class="form-grid">
+
+                        <!-- TITLE -->
+                        <div class="form-group full-width">
+                            <label for="noticeTitle">Notice Title *</label>
+
+                            <input type="text" id="noticeTitle" placeholder="Enter notice title" maxlength="150"
+                                required>
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+                        <div class="form-group full-width">
+                            <label for="noticeDescription">Description *</label>
+
+                            <textarea id="noticeDescription" rows="5" placeholder="Write the notice description..."
+                                maxlength="2000" required></textarea>
+                        </div>
+
+
+                        <!-- CATEGORY -->
+                        <div class="form-group">
+
+                            <label for="noticeCategory">Notice Category *</label>
+
+                            <select id="noticeCategory" required>
+
+                                <option value="General Notice">
+                                    General Notice
+                                </option>
+
+                                <option value="Class Announcement">
+                                    Class Announcement
+                                </option>
+
+                                <option value="Payment Reminder">
+                                    Payment Reminder
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- TARGET GRADE -->
+                        <div class="form-group">
+
+                            <label for="targetGrade">Target Students *</label>
+
+                            <select id="targetGrade" required>
+
+                                <option value="All">All Students</option>
+                                <option value="Grade 6">Grade 6</option>
+                                <option value="Grade 7">Grade 7</option>
+                                <option value="Grade 8">Grade 8</option>
+                                <option value="Grade 9">Grade 9</option>
+                                <option value="Grade 10">Grade 10</option>
+                                <option value="Grade 11">Grade 11</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- STATUS -->
+                        <div class="form-group full-width">
+
+                            <label for="noticeStatus">Notice Status</label>
+
+                            <select id="noticeStatus">
+
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FORM BUTTONS -->
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn-primary" id="submitNoticeBtn">
+                            <i class="fas fa-paper-plane"></i>
+                            Publish Notice
+                        </button>
+
+                        <button type="button" class="btn-secondary" id="cancelEditBtn" hidden>
+                            <i class="fas fa-times"></i>
+                            Cancel Edit
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- NOTICE LIST -->
+            <div class="content-card notices-section">
+
+                <div class="section-heading list-heading">
+
+                    <div>
+                        <h3>Published Notices</h3>
+                        <p>View and manage all student announcements.</p>
+                    </div>
+
+                    <button type="button" class="refresh-btn" id="refreshNoticesBtn">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+
+                </div>
+
+
+                <!-- FILTER -->
+                <div class="notice-filters">
+
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+
+                        <input type="text" id="noticeSearch" placeholder="Search notices...">
+                    </div>
+
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+
+                </div>
+
+
+                <!-- NOTICE TABLE -->
+                <div class="table-responsive">
+
+                    <table class="notice-table">
+
+                        <thead>
+                            <tr>
+                                <th>Notice Details</th>
+                                <th>Category</th>
+                                <th>Target</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="noticeTableBody">
+
+                            <tr>
+                                <td colspan="6" class="loading-message">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    Loading notices...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="emptyNoticeMessage" class="empty-message" hidden>
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>No Notices Found</h3>
+                    <p>Create your first notice using the form above.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="admin-footer">
+            <p>© 2026 Edu Cortex. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/admin-notices.js"></script>
+
+</body>
+
+</html>

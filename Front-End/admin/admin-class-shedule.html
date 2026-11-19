@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Class Schedule Management | Edu Cortex</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../admin/css/admin-class-shedule.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- MOBILE SIDEBAR OVERLAY -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <img src="../images/EduCortexLogo.png" alt="Edu Cortex Logo">
+                <div>
+                    <h2>Edu Cortex</h2>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="admin-dashboard.html" class="menu-link ">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="admin-class-shedule.html" class="menu-link active">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Class Schedule</span>
+                </a>
+
+                <a href="admin-attendance.html" class="menu-link">
+                    <i class="fas fa-user-check"></i>
+                    <span>Attendance</span>
+                </a>
+
+                <a href="admin-assignment.html" class="menu-link">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Assignments</span>
+                </a>
+
+                <a href="admin-study-materials.html" class="menu-link">
+                    <i class="fas fa-book-open"></i>
+                    <span>Study Materials</span>
+                </a>
+
+                <a href="admin-payment-handle.html" class="menu-link">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+
+
+                <a href="admin-notices.html" class="menu-link">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Add Special Notes</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-divider"></div>
+
+                <a href="../index.html" class="menu-link">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Home</span>
+                </a>
+
+                <button type="button" class="menu-link logout-link" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h3>Class Schedule Management</h3>
+                        <p>Manage your ICT classes</p>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="user-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+
+                    <div class="user-info">
+                        <h4 id="adminName">Administrator</h4>
+                        <span>Admin</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- PAGE HEADING -->
+            <section class="page-heading">
+
+                <div>
+                    <h1>Class Schedule Management</h1>
+                    <p>Create, update and manage ICT classes for Grade 6–11 students.</p>
+                </div>
+
+                <div class="heading-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <div class="stat-icon orange-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div>
+                        <p>Total Classes</p>
+                        <h2 id="totalClasses">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <p>Upcoming Classes</p>
+                        <h2 id="upcomingClasses">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <p>Completed Classes</p>
+                        <h2 id="completedClasses">0</h2>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- CALENDAR SECTION -->
+            <section class="calendar-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Class Schedule Calendar</h2>
+                        <p>Select a date to view its scheduled classes.</p>
+                    </div>
+
+                    <button class="add-class-btn" id="openAddModal">
+                        <i class="fas fa-plus"></i> Add New Class
+                    </button>
+
+                </div>
+
+                <!-- FILTERS -->
+                <div class="filter-area">
+
+                    <div class="filter-group">
+                        <label for="gradeFilter">Filter by Grade</label>
+
+                        <select id="gradeFilter">
+                            <option value="all">All Grades</option>
+                            <option value="Grade 6">Grade 6</option>
+                            <option value="Grade 7">Grade 7</option>
+                            <option value="Grade 8">Grade 8</option>
+                            <option value="Grade 9">Grade 9</option>
+                            <option value="Grade 10">Grade 10</option>
+                            <option value="Grade 11">Grade 11</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="statusFilter">Filter by Status</label>
+
+                        <select id="statusFilter">
+                            <option value="all">All Classes</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- MONTH NAVIGATION -->
+                <div class="calendar-header">
+
+                    <button id="prevMonth" class="month-btn" aria-label="Previous month">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <h3 id="monthYear"></h3>
+
+                    <button id="nextMonth" class="month-btn" aria-label="Next month">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+                <!-- CALENDAR -->
+                <div class="calendar-container">
+
+                    <div class="calendar-weekdays">
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                        <div>Sun</div>
+                    </div>
+
+                    <div class="calendar-days" id="calendarDays"></div>
+
+                </div>
+
+                <!-- LEGEND -->
+                <div class="calendar-legend">
+
+                    <div class="legend-item">
+                        <span class="legend-color upcoming-color"></span>
+                        <span>Upcoming Class</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color completed-color"></span>
+                        <span>Completed Class</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color no-record-color"></span>
+                        <span>No Class</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CLASS LIST -->
+            <section class="class-list-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Scheduled Classes</h2>
+                        <p>View and manage all scheduled ICT classes.</p>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="class-table">
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Grade</th>
+                                <th>Subject</th>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Lecturer</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="classTableBody">
+                            <tr>
+                                <td colspan="8" class="empty-table">
+                                    No classes available.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- INFORMATION NOTE -->
+            <section class="calendar-note">
+
+                <div class="note-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+
+                <div>
+                    <h3>Class Schedule Information</h3>
+                    <p>
+                        Only ICT classes for Grade 6 to Grade 11 can be scheduled.
+                        Students will see only the classes matching their registered grade.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <p>© 2026 Edu Cortex. All Rights Reserved.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- ADD / EDIT CLASS MODAL -->
+    <div class="modal-overlay" id="classFormModal">
+
+        <div class="class-modal">
+
+            <button class="modal-close" id="closeFormModal">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modal-heading">
+                <div class="modal-icon">
+                    <i class="fas fa-calendar-plus"></i>
+                </div>
+
+                <h2 id="formTitle">Add New ICT Class</h2>
+                <p>Enter the class details below.</p>
+            </div>
+
+            <form id="classForm">
+
+                <input type="hidden" id="classId">
+
+                <div class="form-group">
+                    <label for="grade">Select Grade</label>
+
+                    <select id="grade" required>
+                        <option value="">Choose Grade</option>
+                        <option value="Grade 6">Grade 6</option>
+                        <option value="Grade 7">Grade 7</option>
+                        <option value="Grade 8">Grade 8</option>
+                        <option value="Grade 9">Grade 9</option>
+                        <option value="Grade 10">Grade 10</option>
+                        <option value="Grade 11">Grade 11</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" value="ICT" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="classDate">Class Date</label>
+                    <input type="date" id="classDate" required>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="startTime">Start Time</label>
+                        <input type="time" id="startTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endTime">End Time</label>
+                        <input type="time" id="endTime" required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="e.g. Main Classroom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lecturer">Lecturer</label>
+                    <input type="text" id="lecturer" placeholder="Enter lecturer name" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" id="cancelForm">Cancel</button>
+
+                    <button type="submit" class="save-btn">
+                        <i class="fas fa-save"></i> Save Class
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- CLASS DETAILS MODAL -->
+    <div class="modal-overlay" id="detailsModal">
+
+        <div class="class-modal details-modal">
+
+            <button class="modal-close" id="closeDetailsModal">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modal-icon details-icon">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+
+            <h2 id="detailsTitle">ICT Class</h2>
+            <p class="modal-date" id="detailsDate"></p>
+
+            <div class="modal-details">
+
+                <div class="detail-row">
+                    <span><i class="fas fa-graduation-cap"></i> Grade</span>
+                    <strong id="detailsGrade"></strong>
+                </div>
+
+                <div class="detail-row">
+                    <span><i class="fas fa-book"></i> Subject</span>
+                    <strong id="detailsSubject"></strong>
+                </div>
+
+                <div class="detail-row">
+                    <span><i class="fas fa-clock"></i> Time</span>
+                    <strong id="detailsTime"></strong>
+                </div>
+
+                <div class="detail-row">
+                    <span><i class="fas fa-map-marker-alt"></i> Location</span>
+                    <strong id="detailsLocation"></strong>
+                </div>
+
+                <div class="detail-row">
+                    <span><i class="fas fa-user-tie"></i> Lecturer</span>
+                    <strong id="detailsLecturer"></strong>
+                </div>
+
+                <div class="detail-row">
+                    <span><i class="fas fa-info-circle"></i> Status</span>
+                    <strong id="detailsStatus"></strong>
+                </div>
+
+            </div>
+
+            <button class="modal-ok-btn" id="detailsOk">Close</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Admin Class Schedule JavaScript -->
+    <script src="../admin/js/admin-class-shedule.js"></script>
+
+</body>
+
+</html>

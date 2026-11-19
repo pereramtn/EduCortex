@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Class Schedule | Edu Cortex</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/class-schedule.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+         <div class="logo-area">
+                <img src="../images/EduCortexLogo.png" alt="Edu Cortex Logo">
+                <h2>Edu <span>Cortex</span></h2>
+            </div>
+
+            <div class="sidebar-title">STUDENT MENU</div>
+
+            <div class="sidebar-divider"></div>
+
+            <nav class="sidebar-menu">
+                <a href="student-dashboard.html" class="menu-link ">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="class-schedule.html" class="menu-link active">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Class Schedule</span>
+                </a>
+
+                <a href="student-attendance.html" class="menu-link">
+                    <i class="fas fa-user-check"></i>
+                    <span>Attendance</span>
+                </a>
+
+                <a href="students-assignment.html" class="menu-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+
+                <a href="student-study-material.html" class="menu-link">
+                    <i class="fas fa-book-open"></i>
+                    <span>Study Materials</span>
+                </a>
+
+                <a href="student-payments.html" class="menu-link">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <a href="student-profile.html" class="menu-link">
+                    <i class="fas fa-user-circle"></i>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="../index.html" class="menu-link">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Home</span>
+                </a>
+
+                <a href="login.html" class="menu-link logout-link" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+
+
+    </aside>
+
+    <!-- MOBILE OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h3>Class Schedule</h3>
+                    <p>View and manage your learning timetable</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <div class="user-info">
+                    <h4 id="studentName">Student</h4>
+                    <span>Student Account</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE BODY -->
+        <section class="page-body">
+
+            <!-- PAGE HEADING -->
+            <section class="page-heading">
+
+                <div>
+                    <h1>My Class Schedule</h1>
+                    <p>Check your completed and upcoming ICT classes.</p>
+                </div>
+
+                <div class="heading-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+
+            </section>
+
+            <!-- CALENDAR SECTION -->
+            <section class="calendar-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Class Schedule Calendar</h2>
+                        <p>Select a coloured date to view its class details.</p>
+                    </div>
+                </div>
+
+                <!-- MONTH NAVIGATION -->
+                <div class="calendar-header">
+
+                    <button id="prevMonth" class="month-btn"
+                        aria-label="Previous month">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <h3 id="monthYear">November 2026</h3>
+
+                    <button id="nextMonth" class="month-btn"
+                        aria-label="Next month">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+                <!-- CALENDAR -->
+                <div class="calendar-container">
+
+                    <div class="calendar-weekdays">
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                        <div>Sun</div>
+                    </div>
+
+                    <div class="calendar-days" id="calendarDays"></div>
+
+                </div>
+
+                <!-- LEGEND -->
+                <div class="calendar-legend">
+
+                    <div class="legend-item">
+                        <span class="legend-color completed-color"></span>
+                        <span>Completed Class</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color upcoming-color"></span>
+                        <span>Upcoming Class</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-color no-record-color"></span>
+                        <span>No Class</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- INFORMATION NOTE -->
+            <section class="calendar-note">
+
+                <div class="note-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+
+                <div>
+                    <h3>Class Schedule Information</h3>
+                    <p>
+                        Green dates indicate completed ICT classes.
+                        Orange dates indicate upcoming ICT classes.
+                        Grey dates indicate there is no scheduled class.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <p>© 2026 Edu Cortex. All Rights Reserved.</p>
+                <p>Empowering Students Through Education.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- CLASS DETAILS MODAL -->
+<div class="modal-overlay" id="classModal">
+
+    <div class="class-modal">
+
+        <button class="modal-close" id="closeModal" aria-label="Close">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <div class="modal-icon" id="modalIcon">
+            <i class="fas fa-chalkboard-teacher"></i>
+        </div>
+
+        <h2 id="modalTitle">ICT Class</h2>
+
+        <p class="modal-date" id="modalDate"></p>
+
+        <div class="modal-details">
+
+            <div class="detail-row">
+                <span><i class="fas fa-book"></i> Subject</span>
+                <strong id="modalSubject"></strong>
+            </div>
+
+            <div class="detail-row">
+                <span><i class="fas fa-clock"></i> Time</span>
+                <strong id="modalTime"></strong>
+            </div>
+
+            <div class="detail-row">
+                <span><i class="fas fa-map-marker-alt"></i> Location</span>
+                <strong id="modalLocation"></strong>
+            </div>
+
+            <div class="detail-row">
+                <span><i class="fas fa-user-tie"></i> Lecturer</span>
+                <strong id="modalLecturer"></strong>
+            </div>
+
+            <div class="detail-row">
+                <span><i class="fas fa-clipboard-check"></i> Status</span>
+                <strong id="modalStatus"></strong>
+            </div>
+
+        </div>
+
+        <button class="modal-ok-btn" id="modalOk">Close</button>
+
+    </div>
+
+</div>
+
+<!-- JavaScript -->
+<script src="js/class-schedule.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Management | Edu Cortex</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/admin-payment-handle.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- MOBILE SIDEBAR OVERLAY -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <img src="../images/EduCortexLogo.png" alt="Edu Cortex Logo">
+                <div>
+                    <h2>Edu Cortex</h2>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="admin-dashboard.html" class="menu-link ">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="admin-class-shedule.html" class="menu-link">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Class Schedule</span>
+                </a>
+
+                <a href="admin-attendance.html" class="menu-link">
+                    <i class="fas fa-user-check"></i>
+                    <span>Attendance</span>
+                </a>
+
+                <a href="admin-assignment.html" class="menu-link">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Assignments</span>
+                </a>
+
+                <a href="admin-study-materials.html" class="menu-link">
+                    <i class="fas fa-book-open"></i>
+                    <span>Study Materials</span>
+                </a>
+
+                <a href="admin-payment-handle.html" class="menu-link active">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+
+
+                <a href="admin-notices.html" class="menu-link">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Add Special Notes</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-divider"></div>
+
+                <a href="../index.html" class="menu-link">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Home</span>
+                </a>
+
+                <button type="button" class="menu-link logout-link" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h3>Payment Management</h3>
+                        <p>Manage student monthly payments</p>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="user-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+
+                    <div class="user-info">
+                        <h4 id="adminName">Administrator</h4>
+                        <span>Admin</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- PAGE HEADING -->
+            <section class="page-heading">
+
+                <div>
+                    <h1>Payment Management</h1>
+                    <p>Review student payment receipts and approve or reject monthly payments.</p>
+                </div>
+
+                <div class="heading-icon">
+                    <i class="fas fa-money-check-alt"></i>
+                </div>
+
+            </section>
+
+            <!-- MONTHLY FEE INFORMATION -->
+            <section class="fee-information">
+
+                <div class="fee-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+
+                <div>
+                    <p>Monthly Student Payment</p>
+                    <h2>Rs. 3,000.00</h2>
+                    <span>Monthly class fee</span>
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <div class="stat-icon orange-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div>
+                        <p>Total Payments</p>
+                        <h2 id="totalPayments">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon yellow-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <p>Pending Payments</p>
+                        <h2 id="pendingPayments">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <p>Approved Payments</p>
+                        <h2 id="approvedPayments">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div>
+                        <p>Rejected Payments</p>
+                        <h2 id="rejectedPayments">0</h2>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- PAYMENT RECORDS SECTION -->
+            <section class="payment-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Student Payment Records</h2>
+                        <p>View submitted receipts and manage payment approvals.</p>
+                    </div>
+
+                    <button class="refresh-btn" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+
+                </div>
+
+                <!-- FILTERS -->
+                <div class="filter-area">
+
+                    <div class="search-group">
+                        <label for="searchInput">Search Payments</label>
+
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search student name or email...">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="statusFilter">Payment Status</label>
+
+                        <select id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="gradeFilter">Student Grade</label>
+
+                        <select id="gradeFilter">
+                            <option value="">All Grades</option>
+                            <option value="Grade 6">Grade 6</option>
+                            <option value="Grade 7">Grade 7</option>
+                            <option value="Grade 8">Grade 8</option>
+                            <option value="Grade 9">Grade 9</option>
+                            <option value="Grade 10">Grade 10</option>
+                            <option value="Grade 11">Grade 11</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="monthFilter">Payment Month</label>
+
+                        <select id="monthFilter">
+                            <option value="">All Months</option>
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+
+                    <button id="resetFilters" class="reset-btn">
+                        <i class="fas fa-rotate-left"></i> Reset
+                    </button>
+
+                </div>
+
+                <!-- PAYMENT TABLE -->
+                <div class="table-responsive">
+
+                    <table class="payment-table">
+
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Grade</th>
+                                <th>Payment Month</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Payment Date</th>
+                                <th>Receipt</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="paymentTableBody">
+
+                            <tr>
+                                <td colspan="9" class="empty-table">
+                                    Loading payment records...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <p id="recordCount">0 records found</p>
+                </div>
+
+            </section>
+
+            <!-- INFORMATION NOTE -->
+            <section class="payment-note">
+
+                <div class="note-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+
+                <div>
+                    <h3>Payment Approval Information</h3>
+                    <p>
+                        Admin can review the uploaded bank payment receipt.
+                        After verifying the receipt, approve or reject the payment.
+                        Only approved payments will be considered successfully paid.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <p>© 2026 Edu Cortex. All Rights Reserved.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- RECEIPT PREVIEW MODAL -->
+    <div class="modal-overlay" id="receiptModal">
+
+        <div class="payment-modal receipt-modal">
+
+            <button class="modal-close" id="closeReceiptModal">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modal-heading">
+
+                <div class="modal-icon">
+                    <i class="fas fa-file-invoice"></i>
+                </div>
+
+                <h2>Payment Receipt</h2>
+                <p>Review the student's uploaded payment slip.</p>
+
+            </div>
+
+            <div class="receipt-preview" id="receiptPreview">
+                Loading receipt...
+            </div>
+
+            <div class="modal-actions">
+
+                <a href="#" id="downloadReceipt" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Receipt
+                </a>
+
+                <button class="cancel-btn" id="closeReceiptBtn">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- APPROVE / REJECT MODAL -->
+    <div class="modal-overlay" id="decisionModal">
+
+        <div class="payment-modal decision-modal">
+
+            <button class="modal-close" id="closeDecisionModal">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modal-heading">
+
+                <div class="modal-icon decision-icon">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+
+                <h2 id="decisionTitle">Update Payment</h2>
+                <p id="decisionDescription">
+                    Confirm your payment decision.
+                </p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="adminNote">Admin Note (Optional)</label>
+
+                <textarea id="adminNote" rows="4" placeholder="Enter a note for this payment..."></textarea>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button class="cancel-btn" id="cancelDecision">
+                    Cancel
+                </button>
+
+                <button class="confirm-btn" id="confirmDecision">
+                    <i class="fas fa-check"></i> Confirm
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Admin Payment JavaScript -->
+    <script src="js/admin-payment-handle.js"></script>
+
+</body>
+
+</html>

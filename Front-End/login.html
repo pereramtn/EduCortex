@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+
+<head>
+    
+    <title>Edu Cortex | Smart Tuition Management</title>
+
+    <link rel="stylesheet" href="Student/css/login.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- LEFT SECTION -->
+    <div class="login-left">
+
+        <!-- Back to Home Button -->
+            <a href="index.html" class="back-home-btn">
+                <i class="fas fa-arrow-left"></i>Home
+            </a>
+
+        <div class="brand">
+
+            <img src="images/EduCortexLogo.png"
+                 class="logo"
+                 alt="Edu Cortex Logo">
+
+        </div>
+
+        <div class="welcome">
+
+            
+
+            <h1>
+                Welcome to<br>
+                <span>Edu Cortex</span>
+            </h1>
+
+            <p>
+                Smart Tuition Class Management System.
+                Manage your classes, students and learning
+                activities in one place.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Student Management</span>
+                </div>
+
+                <div class="feature">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Class Scheduling</span>
+                </div>
+
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Academic Progress</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="left-footer">
+
+            <i class="fas fa-book-open"></i>
+            Smart Learning. Better Management.
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SECTION -->
+    <div class="login-right">
+
+        <div class="login-form">
+
+            <div class="form-icon">
+                <i class="fas fa-user-circle"></i>
+            </div>
+
+            <h2>Welcome Back!</h2>
+
+            <p class="subtitle">
+                Sign in to continue to your account.
+            </p>
+
+
+            <form id="loginForm">
+
+                <!-- EMAIL -->
+                <label>Email Address</label>
+
+                <div class="input-box">
+
+                    <i class="fas fa-envelope"></i>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Enter your email"
+                           required>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+                <label>Password</label>
+
+                <div class="input-box">
+
+                    <i class="fas fa-lock"></i>
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Enter your password"
+                           required>
+
+                    <i class="fas fa-eye toggle-password"
+                       id="togglePassword"></i>
+
+                </div>
+
+
+                <!-- REMEMBER -->
+                <div class="form-options">
+
+                    <label class="remember">
+                        <input type="checkbox" id="remember">
+                        Remember me
+                    </label>
+
+                    <a href="forgot-password.html" class="forgot">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <!-- ROLE -->
+                <label>Login As</label>
+
+                <div class="input-box">
+
+                    <i class="fas fa-users"></i>
+
+                    <select id="role" required>
+
+                        <option value="">Select User Role</option>
+
+                        <option value="admin">
+                            Administrator
+                        </option>
+
+                        <option value="student">
+                            Student
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- BUTTON -->
+                <button type="submit" class="login-btn">
+
+                    Sign In
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <p class="register-text">
+
+                Don't have an account?
+
+                <a href="register.html">
+                    Register Now
+                </a>
+
+            </p>
+
+
+            <div class="security-text">
+
+                <i class="fas fa-shield-alt"></i>
+
+                Secure Login • Edu Cortex
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

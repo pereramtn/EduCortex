@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Edu Cortex</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/student-profile.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+         <div class="logo-area">
+                <img src="../images/EduCortexLogo.png" alt="Edu Cortex Logo">
+                <h2>Edu <span>Cortex</span></h2>
+            </div>
+
+            <div class="sidebar-title">STUDENT MENU</div>
+
+            <div class="sidebar-divider"></div>
+
+            <nav class="sidebar-menu">
+                <a href="student-dashboard.html" class="menu-link ">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="class-schedule.html" class="menu-link">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Class Schedule</span>
+                </a>
+
+                <a href="student-attendance.html" class="menu-link">
+                    <i class="fas fa-user-check"></i>
+                    <span>Attendance</span>
+                </a>
+
+                <a href="students-assignment.html" class="menu-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+
+                <a href="student-study-material.html" class="menu-link">
+                    <i class="fas fa-book-open"></i>
+                    <span>Study Materials</span>
+                </a>
+
+                <a href="student-payments.html" class="menu-link">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <a href="student-profile.html" class="menu-link active">
+                    <i class="fas fa-user-circle"></i>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="../index.html" class="menu-link">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Home</span>
+                </a>
+
+                <a href="login.html" class="menu-link logout-link" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+
+    </aside>
+
+
+    <!-- =====================================
+         MOBILE SIDEBAR OVERLAY
+    ====================================== -->
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <h3>My Profile</h3>
+
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="user-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <div>
+                    <h4 id="topStudentName">Student</h4>
+                    <p>Student Account</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+
+            <div>
+                <h1>My Profile</h1>
+                <p>View your registered personal and education details.</p>
+            </div>
+
+            <div class="heading-icon">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PROFILE HEADER
+        ====================================== -->
+
+        <section class="profile-header">
+
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+
+            <div class="profile-heading-details">
+
+                <h2 id="profileName">Student Name</h2>
+
+                <p id="profileClass">ICT Student</p>
+
+                <span class="account-badge">
+                    <i class="fas fa-check-circle"></i>
+                    Registered Student
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PERSONAL INFORMATION
+        ====================================== -->
+
+        <section class="profile-section">
+
+            <div class="section-title">
+
+                <div class="section-icon personal-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <div>
+                    <h2>Personal Information</h2>
+                    <p>Your personal registered details.</p>
+                </div>
+
+            </div>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Full Name</label>
+                    <p id="fullName">-</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Date of Birth</label>
+                    <p id="dob">-</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Gender</label>
+                    <p id="gender">-</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Email Address</label>
+                    <p id="email">-</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Contact Number</label>
+                    <p id="phone">-</p>
+                </div>
+
+                <div class="detail-item full-width">
+                    <label>Home Address</label>
+                    <p id="address">-</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             EDUCATION INFORMATION
+        ====================================== -->
+
+        <section class="profile-section">
+
+            <div class="section-title">
+
+                <div class="section-icon education-icon">
+                    <i class="fas fa-school"></i>
+                </div>
+
+                <div>
+                    <h2>Education Information</h2>
+                    <p>Your school and tuition class details.</p>
+                </div>
+
+            </div>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>School Name</label>
+                    <p id="school">-</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Current Grade</label>
+                    <p id="grade">-</p>
+                </div>
+
+                <div class="detail-item full-width">
+                    <label>Tuition Class</label>
+                    <p id="tuitionClass">-</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             GUARDIAN INFORMATION
+        ====================================== -->
+
+        <section class="profile-section">
+
+            <div class="section-title">
+
+                <div class="section-icon guardian-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+
+                <div>
+                    <h2>Parent / Guardian Information</h2>
+                    <p>Registered parent or guardian contact details.</p>
+                </div>
+
+            </div>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Parent / Guardian Name</label>
+                    <p id="guardian">-</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Parent Contact Number</label>
+                    <p id="guardianPhone">-</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ACCOUNT INFORMATION
+        ====================================== -->
+
+        <section class="profile-section account-section">
+
+            <div class="section-title">
+
+                <div class="section-icon account-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+
+                <div>
+                    <h2>Account Information</h2>
+                    <p>Your student account details.</p>
+                </div>
+
+            </div>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Registered Email</label>
+                    <p id="accountEmail">-</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Account Status</label>
+
+                    <p>
+                        <span class="status-badge" id="accountStatus">
+                            <i class="fas fa-check-circle"></i>
+                            Active
+                        </span>
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="page-footer">
+            © 2026 Edu Cortex. All Rights Reserved.
+        </footer>
+
+    </main>
+
+
+    <!-- =====================================
+         SCRIPTS
+    ====================================== -->
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="../Student/js/student-profile.js"></script>
+
+</body>
+
+</html>

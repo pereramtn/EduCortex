@@ -1,0 +1,346 @@
+
+/* General */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #F1F5FA;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    
+}
+
+/* Main Container */
+.login-container {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 620px;
+    display: flex;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+/* Left Section */
+.login-left {
+    width: 50%;
+    background: #001663;
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.back-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    margin-bottom: 30px;
+    transition: 0.3s ease;
+}
+
+.back-home-btn:hover {
+    background-color: #F87800;
+    border-color: #F87800;
+    color: #ffffff;
+    transform: translateX(-3px);
+}
+
+.brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    width: 280px;
+    height: 280px;
+    object-fit: contain;
+    border-radius: 50%;
+    padding: 8px;
+}
+
+.welcome {
+    margin-top: 30px;
+}
+
+
+.welcome h1 {
+    font-size: 36px;
+    line-height: 1.4;
+}
+
+.welcome h1 span {
+    color: #f87800;
+}
+
+.welcome p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 15px;
+    color: #E0EAF5;
+}
+
+.features {
+    margin-top: 20px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.feature i {
+    color: #f87800;
+    font-size: 17px;
+}
+
+.left-footer {
+    font-size: 12px;
+    border-top: 1px solid #ffffff50;
+    padding-top: 15px;
+}
+
+/* Right Section */
+.login-right {
+    width: 52%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 380px;
+}
+
+/* Form Header */
+.form-icon {
+    font-size: 40px;
+    color: #f87800;
+    margin-bottom: 15px;
+}
+
+.login-form h2 {
+    color: #001663;
+    font-size: 28px;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 13px;
+    margin: 8px 0 25px;
+}
+
+/* Input Fields */
+form label {
+    display: block;
+    color: #25435F;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    border: 1px solid #DCE3EB;
+    border-radius: 8px;
+    padding: 0 12px;
+    margin-bottom: 18px;
+    background: #FAFCFF;
+}
+
+.input-box i {
+    color: #8C9BAD;
+    margin-right: 12px;
+}
+
+.input-box input,
+.input-box select {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+}
+
+.input-box:focus-within {
+    border-color: #1769AA;
+}
+
+.toggle-password {
+    cursor: pointer;
+}
+
+/* Remember & Forgot Password */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #777;
+}
+
+.remember input {
+    accent-color: #1769AA;
+}
+
+.forgot {
+    font-size: 11px;
+    color: #1769AA;
+    text-decoration: none;
+}
+
+/* Login Button */
+.login-btn {
+    width: 100%;
+    height: 48px;
+    background: #001663;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.login-btn:hover {
+    background: #f87800;
+}
+
+/* Register */
+.register-text {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin-top: 22px;
+}
+
+.register-text a {
+    color: #1769AA;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-text a:hover,
+.forgot:hover {
+    color: #f87800;
+}
+
+/* Security */
+.security-text {
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+    border-top: 1px solid #eee;
+    margin-top: 25px;
+    padding-top: 15px;
+}
+
+.security-text i {
+    color: #f87800;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .login-container {
+        flex-direction: column;
+    }
+
+    .login-left,
+    .login-right {
+        width: 100%;
+    }
+
+    .login-left {
+        padding: 30px;
+    }
+
+    .logo {
+        width: 130px;
+        height: 130px;
+    }
+
+    .welcome h1 {
+        font-size: 28px;
+    }
+
+    .login-right {
+        padding: 30px 20px;
+    }
+}
+
+
+/* =====================================
+   EDU CORTEX - SWEETALERT2 THEME
+===================================== */
+
+.edu-cortex-swal {
+    font-family: 'Poppins', sans-serif !important;
+    border-radius: 15px !important;
+    padding: 28px !important;
+}
+
+.edu-cortex-swal .swal2-title {
+    color: #25435F !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+}
+
+.edu-cortex-swal .swal2-html-container {
+    color: #64748B !important;
+    font-size: 14px !important;
+}
+
+.edu-cortex-swal .swal2-confirm {
+    background-color: #F87800 !important;
+    border-radius: 8px !important;
+    padding: 10px 25px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+.edu-cortex-swal .swal2-confirm:hover {
+    background-color: #D96300 !important;
+}
+
+.edu-cortex-swal .swal2-cancel {
+    background-color: #64748B !important;
+    border-radius: 8px !important;
+    padding: 10px 25px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}

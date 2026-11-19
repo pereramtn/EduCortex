@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Assignments | Edu Cortex</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/students-assignment.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+         <div class="logo-area">
+                <img src="../images/EduCortexLogo.png" alt="Edu Cortex Logo">
+                <h2>Edu <span>Cortex</span></h2>
+            </div>
+
+            <div class="sidebar-title">STUDENT MENU</div>
+
+            <div class="sidebar-divider"></div>
+
+            <nav class="sidebar-menu">
+                <a href="student-dashboard.html" class="menu-link ">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="class-schedule.html" class="menu-link">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Class Schedule</span>
+                </a>
+
+                <a href="student-attendance.html" class="menu-link">
+                    <i class="fas fa-user-check"></i>
+                    <span>Attendance</span>
+                </a>
+
+                <a href="students-assignment.html" class="menu-link active">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+
+                <a href="student-study-material.html" class="menu-link">
+                    <i class="fas fa-book-open"></i>
+                    <span>Study Materials</span>
+                </a>
+
+                <a href="student-payments.html" class="menu-link">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <a href="student-profile.html" class="menu-link">
+                    <i class="fas fa-user-circle"></i>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="../index.html" class="menu-link">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Home</span>
+                </a>
+
+                <a href="login.html" class="menu-link logout-link" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        
+<header class="topbar">
+
+    <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <h3>My Assignments</h3>
+    </div>
+
+    <div class="topbar-right">
+        <div class="user-info">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+
+            <div>
+                <h4 id="topStudentName">Student</h4>
+                <span>Student Account</span>
+            </div>
+        </div>
+    </div>
+
+</header>
+
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+            <div>
+                <h1>My Assignments</h1>
+                <p>View assignments, submit your work and check lecturer feedback.</p>
+                <span class="student-grade" id="studentGrade">Loading grade...</span>
+            </div>
+
+            <div class="heading-icon">
+                <i class="fas fa-file-signature"></i>
+            </div>
+        </section>
+
+        <!-- SUMMARY -->
+        <section class="summary-section">
+
+            <div class="summary-card">
+                <div class="summary-icon blue">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                <div>
+                    <p>Total Assignments</p>
+                    <h2 id="totalAssignments">0</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon orange">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <p>Pending</p>
+                    <h2 id="pendingAssignments">0</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div>
+                    <p>Submitted</p>
+                    <h2 id="submittedAssignments">0</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon purple">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+                <div>
+                    <p>Feedback Received</p>
+                    <h2 id="feedbackCount">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- AVAILABLE ASSIGNMENTS -->
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Available Assignments</h2>
+                    <p>Check assignment details and submit before the deadline.</p>
+                </div>
+
+                <button class="refresh-btn" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+
+            <div class="assignment-list" id="assignmentList">
+                <div class="loading-message">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    Loading assignments...
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SUBMISSION HISTORY -->
+        <section class="content-section history-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Submission History</h2>
+                    <p>Check your submitted files and lecturer feedback.</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Assignment</th>
+                            <th>Submitted Date</th>
+                            <th>Uploaded File</th>
+                            <th>Marks</th>
+                            <th>Status</th>
+                            <th>Feedback</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="submissionHistory">
+                        <tr>
+                            <td colspan="6" class="empty-row">
+                                Loading submission history...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+            <p>© 2026 Edu Cortex. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+    <!-- SUBMISSION MODAL -->
+    <div class="modal-overlay" id="submissionModal">
+
+        <div class="submission-modal">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Submit Assignment</h2>
+                    <p>Upload your completed assignment file.</p>
+                </div>
+
+                <button class="close-modal" id="closeModal" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <h3 id="modalAssignmentTitle">Assignment Title</h3>
+
+                <p class="modal-description" id="modalAssignmentDescription"></p>
+
+                <p class="deadline-text">
+                    <i class="fas fa-calendar-alt"></i>
+                    Deadline:
+                    <strong id="modalDeadline">-</strong>
+                </p>
+
+                <form id="submissionForm">
+
+                    <input type="hidden" id="assignmentId">
+
+                    <label for="assignmentFile">Upload Assignment File</label>
+
+                    <div class="upload-box">
+
+                        <i class="fas fa-cloud-upload-alt"></i>
+
+                        <h4>Choose your file</h4>
+
+                        <p>Only one PDF or ZIP file is accepted.</p>
+
+                        <input
+                            type="file"
+                            id="assignmentFile"
+                            accept=".pdf,.zip,application/pdf,application/zip,application/x-zip-compressed"
+                            required
+                        >
+
+                        <span id="fileNames">No file selected</span>
+
+                    </div>
+
+                    <p class="file-note">
+                        <i class="fas fa-info-circle"></i>
+                        Maximum file size: 10MB.
+                    </p>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Assignment
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FEEDBACK MODAL -->
+    <div class="modal-overlay" id="feedbackModal">
+
+        <div class="feedback-modal">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Lecturer Feedback</h2>
+                    <p>Review your assignment results.</p>
+                </div>
+
+                <button class="close-modal" id="closeFeedbackModal" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="feedback-content">
+
+                <h3 id="feedbackAssignmentTitle">Assignment</h3>
+
+                <div class="marks-box">
+                    <span>Your Marks</span>
+                    <h2 id="feedbackMarks">--</h2>
+                </div>
+
+                <h4>Lecturer Comment</h4>
+
+                <p id="feedbackComment">No feedback available.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/students-assignment.js"></script>
+
+</body>
+</html>

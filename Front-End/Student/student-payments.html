@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Payments | Edu Cortex</title>
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    >
+
+    <!-- Student Payment CSS -->
+    <link rel="stylesheet" href="css/student-payment.css">
+</head>
+
+<body>
+
+    <!-- STUDENT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo-area">
+            <img
+                src="../images/EduCortexLogo.png"
+                alt="Edu Cortex Logo"
+            >
+
+            <h2>Edu <span>Cortex</span></h2>
+        </div>
+
+        <div class="sidebar-title">
+            STUDENT MENU
+        </div>
+
+        <nav class="sidebar-menu">
+
+
+
+            <nav class="sidebar-menu">
+                <a href="student-dashboard.html" class="menu-link ">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="class-schedule.html" class="menu-link">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Class Schedule</span>
+                </a>
+
+                <a href="student-attendance.html" class="menu-link">
+                    <i class="fas fa-user-check"></i>
+                    <span>Attendance</span>
+                </a>
+
+                <a href="students-assignment.html" class="menu-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+
+                <a href="student-study-material.html" class="menu-link">
+                    <i class="fas fa-book-open"></i>
+                    <span>Study Materials</span>
+                </a>
+
+                <a href="student-payments.html" class="menu-link active">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <a href="student-profile.html" class="menu-link">
+                    <i class="fas fa-user-circle"></i>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="../index.html" class="menu-link">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Home</span>
+                </a>
+
+                <a href="login.html" class="menu-link logout-link" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+    </aside>
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+    ></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation menu"
+                >
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <h3>My Payments</h3>
+
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="user-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <div>
+                    <h4 id="studentName">Student</h4>
+                    <p>Student Account</p>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+
+            <div>
+                <h1>Payment Details</h1>
+
+                <p>
+                    View your monthly course fees and payment history.
+                </p>
+            </div>
+
+            <div class="heading-icon">
+                <i class="fas fa-wallet"></i>
+            </div>
+
+        </section>
+
+        <!-- PAYMENT SUMMARY CARDS -->
+        <section class="summary-cards">
+
+            <!-- MONTHLY COURSE FEE -->
+            <div class="summary-card">
+
+                <div class="summary-icon total-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+
+                <div>
+                    <h3 id="totalFee">Rs. 3,000</h3>
+                    <p>Monthly Course Fee</p>
+                </div>
+
+            </div>
+
+            <!-- TOTAL PAID -->
+            <div class="summary-card">
+
+                <div class="summary-icon paid-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+
+                <div>
+                    <h3 id="paidAmount">Rs. 0</h3>
+                    <p>Total Paid</p>
+                </div>
+
+            </div>
+
+            <!-- REMAINING BALANCE -->
+            <div class="summary-card">
+
+                <div class="summary-icon pending-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+
+                <div>
+                    <h3 id="remainingAmount">Rs. 3,000</h3>
+                    <p>Current Month Balance</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COURSE PAYMENT OVERVIEW -->
+        <section class="payment-section">
+
+            <div class="section-header">
+
+                <h2>Course Payment Overview</h2>
+
+                <p>
+                    Your current monthly course payment information.
+                </p>
+
+            </div>
+
+            <div class="payment-overview">
+
+                <!-- COURSE DETAILS -->
+                <div class="course-details">
+
+                    <div class="course-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+
+                    <div>
+                        <h3>ICT Course</h3>
+
+                        <p>
+                            Edu Cortex Student Programme
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- PAYMENT PROGRESS -->
+                <div class="payment-progress">
+
+                    <div class="progress-heading">
+
+                        <span>Current Month Payment</span>
+
+                        <strong id="paymentPercentage">0%</strong>
+
+                    </div>
+
+                    <div
+                        class="progress-bar"
+                        id="progressBar"
+                        role="progressbar"
+                        aria-label="Current month payment progress"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="0"
+                    >
+
+                        <div
+                            class="progress-fill"
+                            id="progressFill"
+                        ></div>
+
+                    </div>
+
+                    <p id="currentPaymentMessage" class="payment-message">
+                        No payment submitted for this month.
+                    </p>
+
+                </div>
+
+                <!-- BALANCE AND PAY BUTTON -->
+                <div class="balance-details">
+
+                    <div>
+                        <span>Remaining Balance</span>
+
+                        <h2 id="balanceText">Rs. 3,000</h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="pay-btn"
+                        id="payNowBtn"
+                    >
+                        <i class="fas fa-credit-card"></i>
+                        Upload Payment Slip
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PAYMENT HISTORY -->
+        <section class="payment-section history-section">
+
+            <div class="section-header">
+
+                <h2>Payment History</h2>
+
+                <p>
+                    Check your previous monthly payment records.
+                </p>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="payment-table">
+
+                    <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="paymentTableBody">
+
+                        <tr>
+                            <td colspan="6" class="loading-message">
+                                Loading payment records...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="page-footer">
+            © 2026 Edu Cortex. All Rights Reserved.
+        </footer>
+
+    </main>
+
+    <!-- SWEETALERT2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- STUDENT PAYMENT JAVASCRIPT -->
+    <script src="js/student-payment.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Edu Cortex</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/student-dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo-area">
+                <img src="../images/EduCortexLogo.png" alt="Edu Cortex Logo">
+                <h2>Edu <span>Cortex</span></h2>
+            </div>
+
+            <div class="sidebar-title">STUDENT MENU</div>
+
+            <div class="sidebar-divider"></div>
+
+            <nav class="sidebar-menu">
+                <a href="student-dashboard.html" class="menu-link active">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="class-schedule.html" class="menu-link">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Class Schedule</span>
+                </a>
+
+                <a href="student-attendance.html" class="menu-link">
+                    <i class="fas fa-user-check"></i>
+                    <span>Attendance</span>
+                </a>
+
+                <a href="students-assignment.html" class="menu-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+
+                <a href="student-study-material.html" class="menu-link">
+                    <i class="fas fa-book-open"></i>
+                    <span>Study Materials</span>
+                </a>
+
+                <a href="student-payments.html" class="menu-link">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <a href="student-profile.html" class="menu-link">
+                    <i class="fas fa-user-circle"></i>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="../index.html" class="menu-link">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Home</span>
+                </a>
+
+                <a href="login.html" class="menu-link logout-link" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+
+            
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h3>Student Dashboard</h3>
+                        <p>Welcome to your learning space</p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    
+
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h4 id="topStudentName">Student</h4>
+                            <span>Student Account</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+
+            <!-- DASHBOARD BODY -->
+            <section class="dashboard-body">
+
+                <!-- WELCOME -->
+                <div class="welcome-section">
+                    <div>
+                        <h1>Hello, <span id="welcomeStudentName">Student</span>!</h1>
+                        <p>Let's continue your learning journey. Have a productive day!</p>
+                    </div>
+
+                    <div class="welcome-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                </div>
+
+                <!-- SUMMARY CARDS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <p>My Grade</p>
+                            <h2 id="studentGrade">--</h2>
+                            <small>Your registered grade</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <p>Upcoming Classes</p>
+                            <h2 id="upcomingClassCount">0</h2>
+                            <small>Scheduled for you</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div>
+                            <p>Incomplete Assignments</p>
+                            <h2 id="assignmentCount">0</h2>
+                            <small>Need your attention</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div>
+                            <p>Attendance</p>
+                            <h2 id="attendanceRate">--</h2>
+                            <small>Your attendance rate</small>
+                        </div>
+                    </div>
+
+                </div>
+
+
+               
+<!-- CONTENT GRID -->
+<div class="content-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-column">
+
+        <!-- =====================================
+             SPECIAL NOTICES - DYNAMIC
+        ====================================== -->
+
+        <div class="content-card notice-card">
+
+            <div class="card-heading">
+
+                <div class="heading-icon orange-bg">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+
+                <div>
+                    <h3>Special Notices</h3>
+                    <p>Important announcements from Edu Cortex</p>
+                </div>
+
+                <span class="notice-badge" id="noticeCount">0 NEW</span>
+
+            </div>
+
+            <div id="studentNoticesContainer">
+
+                <div class="notice-loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading latest notices...</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- UPCOMING CLASS -->
+        <div class="content-card">
+
+            <div class="card-heading">
+
+                <div class="heading-icon blue-bg">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+
+                <div>
+                    <h3>Upcoming Class</h3>
+                    <p>Your next scheduled class</p>
+                </div>
+
+            </div>
+
+            <div id="upcomingClassContainer">
+
+                <div class="class-box">
+
+                    <div class="class-date">
+                        <span>---</span>
+                        <h2>--</h2>
+                        <small>---</small>
+                    </div>
+
+                    <div class="class-details">
+                        <h4>Loading classes...</h4>
+                        <p>Please wait.</p>
+                    </div>
+
+                    <span class="class-status">Loading</span>
+
+                </div>
+
+            </div>
+
+            <a href="class-schedule.html" class="view-link">
+                View Full Schedule <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+    <!-- END LEFT COLUMN -->
+
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-column">
+
+        <!-- ASSIGNMENTS -->
+        <div class="content-card">
+
+            <div class="card-heading">
+
+                <div class="heading-icon purple-bg">
+                    <i class="fas fa-tasks"></i>
+                </div>
+
+                <div>
+                    <h3>Incomplete Assignments</h3>
+                    <p>Complete before the deadlines</p>
+                </div>
+
+            </div>
+
+            <div id="studentAssignmentsContainer">
+
+                <div class="assignment-item">
+
+                    <div class="assignment-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+
+                    <div class="assignment-details">
+                        <h4>Loading assignments...</h4>
+                        <p>Please wait.</p>
+                    </div>
+
+                    <span class="pending-status">Loading</span>
+
+                </div>
+
+            </div>
+
+            <a href="students-assignment.html" class="view-link">
+                View All Assignments <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+
+        <!-- QUICK LINKS -->
+        <div class="content-card quick-card">
+
+            <div class="card-heading">
+
+                <div class="heading-icon green-bg">
+                    <i class="fas fa-bolt"></i>
+                </div>
+
+                <div>
+                    <h3>Quick Access</h3>
+                    <p>Frequently used pages</p>
+                </div>
+
+            </div>
+
+            <a href="study-materials.html" class="quick-link">
+                <i class="fas fa-book"></i>
+                <span>Study Materials</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+
+            <a href="attendance.html" class="quick-link">
+                <i class="fas fa-clipboard-check"></i>
+                <span>My Attendance</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+
+            <a href="payments.html" class="quick-link">
+                <i class="fas fa-wallet"></i>
+                <span>Payment Details</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+
+            <a href="my-profile.html" class="quick-link">
+                <i class="fas fa-user"></i>
+                <span>My Profile</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+    <!-- END RIGHT COLUMN -->
+
+</div>
+<!-- END CONTENT GRID -->
+
+
+                    <!-- FOOTER -->
+                    <footer class="dashboard-footer">
+                        <p>© 2026 Edu Cortex. All Rights Reserved.</p>
+                        <p>Empowering Students Through Education.</p>
+                    </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/student-dashboard.js"></script>
+</body>
+
+</html>
